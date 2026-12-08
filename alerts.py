@@ -9,6 +9,7 @@ Environment:
                       replies to whoever last messaged the bot with their id
 Flags:
   --test     send a test message (and help find the chat id)
+  --digest   send the Markdown text in DIGEST_TEXT (titled DIGEST_TITLE) to Telegram
   --dry-run  print what would be sent; do not send or save state
 """
 
@@ -294,8 +295,32 @@ def setup_test() -> None:
     print("Sent the chat id to you in Telegram (not printed here, because these logs can be public).")
 
 
+def markdown_to_telegram(md: str) -> str:
+    """Convert the digest's simple Markdown (bold, bullets, links) to Telegram HTML."""
+    text = html.escape(md.strip(), quote=False)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"(?m)^#+\s*(.+)$", r"<b>\1</b>", text)
+    text = re.sub(r"(?m)^(\s*)[-*] ", r"\1• ", text)
+    return text
+
+
+def send_digest() -> None:
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    body = os.environ.get("DIGEST_TEXT", "").strip()
+    if not body:
+        sys.exit("DIGEST_TEXT is empty: nothing to send.")
+    title = os.environ.get("DIGEST_TITLE", "").strip() or "Economic digest"
+    stamp = NOW.astimezone(BRISBANE).strftime("%a %d %b").replace(" 0", " ")
+    send(f"📰 <b>{html.escape(title)}</b> · {stamp}\n\n" + markdown_to_telegram(body), chat_id)
+    print("Digest sent.")
+
+
 def main() -> None:
     args = set(sys.argv[1:])
+    if "--digest" in args:
+        send_digest()
+        return
     if "--test" in args:
         setup_test()
         return

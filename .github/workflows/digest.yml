@@ -1,0 +1,44 @@
+name: Send digest to Telegram
+
+# The Claude scheduled tasks (daily digest, weekly recap) trigger this with a
+# repository_dispatch event carrying the digest text. It can also be run by hand.
+on:
+  repository_dispatch:
+    types: [digest]
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Title"
+        default: "Test digest"
+      text:
+        description: "Digest text (Markdown: **bold**, - bullets)"
+        default: "**TL;DR:** This is a test of digest delivery to Telegram.\n\n- If you can read this, it works."
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DIGEST_TITLE: ${{ github.event.client_payload.title || inputs.title }}
+          DIGEST_TEXT: ${{ github.event.client_payload.text || inputs.text }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Text typed into the manual-run form arrives with literal \n; turn them into newlines.
+          if [ "$EVENT" = workflow_dispatch ]; then export DIGEST_TEXT="$(printf '%b' "$DIGEST_TEXT")"; fi
+          python alerts.py --digest
