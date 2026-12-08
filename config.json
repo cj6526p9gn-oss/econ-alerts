@@ -1,0 +1,74 @@
+{
+  "_comment": "Thresholds for notable-move alerts. Percent moves are daily (today vs previous close). Each tier alerts once per day; crossing a higher tier alerts again.",
+
+  "markets": [
+    {"symbol": "^GSPC",     "name": "S&P 500",        "region": "US",          "tiers_pct": [1.5, 3, 5]},
+    {"symbol": "^IXIC",     "name": "Nasdaq",         "region": "US",          "tiers_pct": [2, 3.5, 5]},
+    {"symbol": "^AXJO",     "name": "ASX 200",        "region": "Australia",   "tiers_pct": [1.5, 3, 5]},
+    {"symbol": "000300.SS", "name": "CSI 300",        "region": "China",       "tiers_pct": [1.5, 3, 5]},
+    {"symbol": "^HSI",      "name": "Hang Seng",      "region": "China",       "tiers_pct": [2, 3.5, 5]},
+    {"symbol": "^TASI.SR",  "name": "Saudi Tadawul",  "region": "Middle East", "tiers_pct": [1.5, 3, 5]},
+    {"symbol": "BZ=F",      "name": "Brent oil",      "region": "Middle East", "tiers_pct": [4, 7, 10]},
+    {"symbol": "CL=F",      "name": "WTI oil",        "region": "Middle East", "tiers_pct": [4, 7, 10]},
+    {"symbol": "AUDUSD=X",  "name": "AUD/USD",        "region": "Australia",   "tiers_pct": [1, 2, 3]},
+    {"symbol": "CNY=X",     "name": "USD/CNY (yuan)", "region": "China",       "tiers_pct": [0.7, 1.5, 3]}
+  ],
+
+  "yields": [
+    {"symbol": "^TNX", "name": "US 10-year yield", "tiers_bp": [10, 20, 30]}
+  ],
+
+  "vix": {"symbol": "^VIX", "levels": [25, 30, 40], "jump_pct": 20},
+
+  "policy_feeds": [
+    {
+      "name": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "include": "FOMC statement|rate|liquidity|facility|swap line|emergency|unscheduled",
+      "exclude": "^Minutes of|schedule of"
+    },
+    {
+      "name": "Reserve Bank of Australia",
+      "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+      "include": "Monetary Policy|cash rate|Statement by|emergency|liquidity",
+      "exclude": ""
+    }
+  ],
+
+  "headline_searches": [
+    "stock market",
+    "global economy",
+    "Federal Reserve OR \"US economy\"",
+    "RBA OR \"Australian economy\" OR ASX",
+    "China economy OR PBOC OR yuan",
+    "oil prices OR OPEC OR \"Middle East\" economy",
+    "bank OR default OR bailout"
+  ],
+
+  "headline_patterns": {
+    "Bank stress":            "\\bbank (run|runs|collapse|collapses|failure|fails|rescue|bailout)\\b|\\bbail(s|ed)? out\\b.*\\bbank|\\bbanking crisis\\b",
+    "Sovereign/debt default": "\\b(sovereign|debt) default\\b|\\bdefaults? on (its )?(debt|bonds|loans)\\b",
+    "Emergency policy move":  "\\bemergency (rate )?(cut|hike|meeting|liquidity)\\b|\\b(unscheduled|surprise) rate (cut|hike)\\b",
+    "Market crash/halt":      "\\b(stock|share|market)s? (crash|crashes|meltdown|rout)\\b|\\bcircuit breakers?\\b|\\bmarket-wide halt\\b",
+    "Capital controls":       "\\bcapital controls\\b",
+    "Strait of Hormuz":       "\\bhormuz\\b.*\\b(close|closed|closure|block|blockade|shut|attack|seize)",
+    "Credit downgrade":       "\\b(moody'?s|fitch|s&p)\\b.*\\bdowngrad|\\bdowngrad\\w* .*\\b(sovereign|credit rating)\\b",
+    "China stimulus/PBOC":    "\\b(pboc|people'?s bank of china)\\b.*\\b(cut|cuts|slash|stimulus|inject)",
+    "OPEC+ decision":         "\\bopec\\+?\\b.*\\b(cut|cuts|hike|boost|increase|surprise)",
+    "Recession":              "\\b(enters?|slips? into|falls? into|technical) recession\\b"
+  },
+
+  "_ignore_comment": "Headlines matching this are skipped: questions, 'no crash', opinion and investing tips.",
+  "headline_ignore": "\\?|\\bno (stock )?market crash\\b|\\bhere'?s\\b|\\bhow to\\b|\\bshould you\\b|\\bmy plan\\b|\\bstocks? to buy\\b|\\bopinion\\b|\\bwhat (if|would)\\b|\\b(could|might) (cause|trigger)\\b",
+
+  "_sources_comment": "Only headlines from these outlets alert (matched against the start of the source name, case ignored).",
+  "trusted_sources": [
+    "Reuters", "Bloomberg", "Financial Times", "FT.com", "The Wall Street Journal", "WSJ", "CNBC", "AP News",
+    "Associated Press", "BBC", "ABC (Australian", "ABC News (Australia", "ABC listen", "The Australian Financial Review",
+    "The Guardian", "The Economist", "MarketWatch", "Barron's", "Nikkei Asia", "South China Morning Post",
+    "Caixin", "Al Jazeera", "Arab News", "The National", "Gulf News", "Al Arabiya", "The Sydney Morning Herald",
+    "The Age", "The Australian", "Axios", "Politico", "New York Times", "The Washington Post"
+  ],
+
+  "max_headlines_per_topic": 3
+}
