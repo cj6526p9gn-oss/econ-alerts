@@ -277,10 +277,17 @@ def setup_test() -> None:
         send("✅ econ-alerts is connected. Notable market and policy moves will arrive here.", chat_id)
         print("Test message sent.")
         return
+    bot = telegram("getMe")
+    print(f"Token belongs to the bot @{bot['username']}.")
     updates = telegram("getUpdates")
-    chats = {u["message"]["chat"]["id"] for u in updates if "message" in u}
+    chats = set()
+    for u in updates:
+        for kind in ("message", "edited_message", "channel_post", "my_chat_member"):
+            if kind in u:
+                chats.add(u[kind]["chat"]["id"])
     if not chats:
-        sys.exit("No chat id yet: send your bot a message in Telegram (e.g. 'hi'), then run this again.")
+        sys.exit(f"No messages found for @{bot['username']}. In Telegram, search for @{bot['username']}, "
+                 "open the chat, press Start (or send 'hi'), then run this test again within 24 hours.")
     for cid in chats:
         send(f"👋 Your chat id is <code>{cid}</code>\n\nAdd it on GitHub as the secret "
              f"<b>TELEGRAM_CHAT_ID</b>, then run the test again.", str(cid))
