@@ -1,7 +1,9 @@
 {
  "sent": {
   "mkt:^GSPC:2026-12-10:down:1.5": "2026-12-11",
+  "mkt:^IXIC:2026-12-10:down:2": "2026-12-11",
   "pol:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm": "2026-12-10",
-  "pol:https://www.rba.gov.au/media-releases/2026/mr-26-33.html": "2026-12-08"
+  "pol:https://www.rba.gov.au/media-releases/2026/mr-26-33.html": "2026-12-08",
+  "vixjump:2026-12-10": "2026-12-11"
  }
 }
