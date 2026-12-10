@@ -1,6 +1,7 @@
 {
  "sent": {
   "mkt:AUDUSD=X:2026-12-10:down:1": "2026-12-11",
+  "mkt:^AXJO:2026-12-11:down:1.5": "2026-12-11",
   "mkt:^GSPC:2026-12-10:down:1.5": "2026-12-11",
   "mkt:^IXIC:2026-12-10:down:2": "2026-12-11",
   "pol:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm": "2026-12-10",
